@@ -19,12 +19,11 @@ span.onclick = function() {
 
 // Когда пользователь щелкает в любом месте за пределами модального, закройте его
 window.onclick = function(event) {
-  if (event.target == modal) {
+  if (event.target == modal || event.target == modal2) {
     modal.style.display = "none";
+    modal2.style.display = "none";
   }
 }
-
-
 
 let modal2 = document.getElementById("myModal2");
 
@@ -42,13 +41,6 @@ btn2.onclick = function() {
 // Когда пользователь нажимает на <span> (x), закройте модальное окно
 span2.onclick = function() {
   modal2.style.display = "none";
-}
-
-// Когда пользователь щелкает в любом месте за пределами модального, закройте его
-window.onclick = function(event) {
-  if (event.target == modal2) {
-    modal2.style.display = "none";
-  }
 }
 
  
@@ -80,20 +72,4 @@ let swiper = new Swiper(".slide-content", {
           slidesPerView: 3,
       },
   },
-});
-
-
-
-
-
-$('.mobile-btn').on('click', function() {
-  $('.mobile-btn').toggleClass('show-mobile-btn');
-  $('.header_menu').toggleClass('show-menu');
-  $('.header_link').toggleClass('show-header_link');
-});
-
-$('.header-menu nav a').on('click', function() {
-  $('.mobile-btn').removeClass('show-mobile-btn');
-  $('.header_menu').removeClass('show-menu');
-  $('.header_link').removeClass('show-header_link');
 });
